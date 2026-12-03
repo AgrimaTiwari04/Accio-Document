@@ -1,0 +1,317 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accio Document | Intelligent Document Search</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+
+    <section id="loginScreen" class="login-screen">
+
+        <div class="login-card">
+
+            <div class="login-logo">✧ ACCIO DOCUMENT</div>
+
+            <p class="eyebrow">YOUR INTELLIGENT DOCUMENT ASSISTANT</p>
+
+            <h1>Welcome <span>back.</span></h1>
+
+            <p class="login-description">
+                Your knowledge is just one search away.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="username">Your name</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label for="email">Email address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <button type="submit" class="primary-button">
+                    Enter Workspace →
+                </button>
+
+            </form>
+
+            <p class="login-footer">
+                Find what you seek. ✧
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN APPLICATION -->
+
+    <main id="mainApp" class="main-app hidden">
+
+        <nav class="navbar">
+
+            <div class="logo">
+                <span>✧</span> ACCIO DOCUMENT
+            </div>
+
+            <div class="nav-tabs">
+
+                <button class="nav-tab active" data-page="homePage">
+                    Home
+                </button>
+
+                <button class="nav-tab" data-page="documentsPage">
+                    Documents
+                </button>
+
+                <button class="nav-tab" data-page="historyPage">
+                    History
+                </button>
+
+                <div class="tab-indicator"></div>
+
+            </div>
+
+            <div class="profile">
+                <span id="profileName">User</span>
+                <button id="logoutButton" title="Log out">↗</button>
+            </div>
+
+        </nav>
+
+
+        <!-- HOME PAGE -->
+
+        <section id="homePage" class="page active-page">
+
+            <div class="hero">
+
+                <p class="eyebrow">MIND. MEMORY. INFORMATION.</p>
+
+                <h1>Find what you <span>seek.</span></h1>
+
+                <p class="hero-description">
+                    An intelligent space for your documents.
+                    Search, discover and explore information effortlessly.
+                </p>
+
+                <div class="search-box">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="What are you looking for?"
+                    >
+
+                    <button id="searchButton">
+                        Search →
+                    </button>
+
+                </div>
+
+                <p class="search-caption">
+                    Search through your uploaded text documents
+                </p>
+
+            </div>
+
+
+            <div class="feature-strip">
+
+                <div class="feature">
+                    <div class="feature-icon lavender">✧</div>
+                    <div>
+                        <h3>Smart Search</h3>
+                        <p>Find relevant information quickly.</p>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon peach">◇</div>
+                    <div>
+                        <h3>Organised Library</h3>
+                        <p>Keep your documents together.</p>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon mint">⌘</div>
+                    <div>
+                        <h3>Intelligent Results</h3>
+                        <p>Discover the information that matters.</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="home-results">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">DISCOVER</p>
+                        <h2>Search Results</h2>
+                    </div>
+                    <span id="resultCount">0 results</span>
+                </div>
+
+                <div id="resultsContainer" class="results-container">
+
+                    <div class="empty-state">
+                        <div>✧</div>
+                        <h3>Your next discovery starts here.</h3>
+                        <p>Search for a keyword to explore your documents.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DOCUMENTS PAGE -->
+
+        <section id="documentsPage" class="page">
+
+            <div class="page-heading">
+                <p class="eyebrow">YOUR COLLECTION</p>
+                <h1>Your <span>Documents.</span></h1>
+                <p>Everything you need, in one organised space.</p>
+            </div>
+
+            <div class="upload-card">
+
+                <div class="upload-symbol">↑</div>
+
+                <h2>Add your documents</h2>
+
+                <p>
+                    Upload your TXT files to make them searchable.
+                </p>
+
+                <label for="fileInput" class="primary-button upload-label">
+                    Choose Documents
+                </label>
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".txt"
+                    multiple
+                    hidden
+                >
+
+                <small>SUPPORTED FORMAT: .TXT</small>
+
+            </div>
+
+            <div class="section-heading document-heading">
+                <h2>My Library</h2>
+                <span id="documentCount">0 documents</span>
+            </div>
+
+            <div id="documentList" class="document-grid">
+
+                <div class="empty-state">
+                    <div>▤</div>
+                    <h3>Your library is waiting.</h3>
+                    <p>Upload a document to get started.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTORY PAGE -->
+
+        <section id="historyPage" class="page">
+
+            <div class="page-heading">
+                <p class="eyebrow">YOUR ACTIVITY</p>
+                <h1>Search <span>History.</span></h1>
+                <p>Revisit the things you have searched for.</p>
+            </div>
+
+            <div class="history-card">
+
+                <div class="section-heading">
+                    <h2>Recent Searches</h2>
+                    <button id="clearHistory" class="text-button">
+                        Clear History
+                    </button>
+                </div>
+
+                <div id="historyList">
+
+                    <div class="empty-state">
+                        <div>◷</div>
+                        <h3>No searches yet.</h3>
+                        <p>Your recent searches will appear here.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            ACCIO DOCUMENT <span>✧</span> INTELLIGENT DOCUMENT SEARCH
+        </footer>
+
+    </main>
+
+
+    <!-- FULL DOCUMENT VIEWER -->
+
+    <div id="documentViewer" class="document-viewer hidden">
+
+        <div class="document-viewer-card">
+
+            <div class="document-viewer-header">
+
+                <h2 id="viewerTitle">Document Name</h2>
+
+                <button type="button" id="closeViewer">
+                    ✕
+                </button>
+
+            </div>
+
+            <pre id="viewerContent"></pre>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
