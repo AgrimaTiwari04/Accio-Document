@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,98 +14,53 @@
 <body>
 
     <!-- LOGIN SCREEN -->
-
     <section id="loginScreen" class="login-screen">
-
         <div class="login-card">
-
             <div class="login-logo">✧ ACCIO DOCUMENT</div>
-
             <p class="eyebrow">YOUR INTELLIGENT DOCUMENT ASSISTANT</p>
-
             <h1>Welcome <span>back.</span></h1>
-
-            <p class="login-description">
-                Your knowledge is just one search away.
-            </p>
+            <p class="login-description">Your knowledge is just one search away.</p>
 
             <form id="loginForm">
-
                 <label for="username">Your name</label>
-                <input
-                    type="text"
-                    id="username"
-                    placeholder="Enter your name"
-                    required
-                >
+                <input type="text" id="username" placeholder="Enter your name" required>
 
                 <label for="email">Email address</label>
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Enter your email"
-                    required
-                >
+                <input type="email" id="email" placeholder="Enter your email" required>
 
-                <button type="submit" class="primary-button">
-                    Enter Workspace →
-                </button>
-
+                <button type="submit" class="primary-button">Enter Workspace →</button>
             </form>
 
-            <p class="login-footer">
-                Find what you seek. ✧
-            </p>
-
+            <p class="login-footer">Find what you seek. ✧</p>
         </div>
-
     </section>
 
 
     <!-- MAIN APPLICATION -->
-
     <main id="mainApp" class="main-app hidden">
 
         <nav class="navbar">
-
-            <div class="logo">
-                <span>✧</span> ACCIO DOCUMENT
-            </div>
+            <div class="logo"><span>✧</span> ACCIO DOCUMENT</div>
 
             <div class="nav-tabs">
-
-                <button class="nav-tab active" data-page="homePage">
-                    Home
-                </button>
-
-                <button class="nav-tab" data-page="documentsPage">
-                    Documents
-                </button>
-
-                <button class="nav-tab" data-page="historyPage">
-                    History
-                </button>
-
+                <button class="nav-tab active" data-page="homePage">Home</button>
+                <button class="nav-tab" data-page="documentsPage">Documents</button>
+                <button class="nav-tab" data-page="historyPage">History</button>
                 <div class="tab-indicator"></div>
-
             </div>
 
             <div class="profile">
                 <span id="profileName">User</span>
                 <button id="logoutButton" title="Log out">↗</button>
             </div>
-
         </nav>
 
 
         <!-- HOME PAGE -->
-
         <section id="homePage" class="page active-page">
 
             <div class="hero">
-
                 <p class="eyebrow">MIND. MEMORY. INFORMATION.</p>
-
                 <h1>Find what you <span>seek.</span></h1>
 
                 <p class="hero-description">
@@ -115,28 +69,32 @@
                 </p>
 
                 <div class="search-box">
-
                     <span>⌕</span>
 
                     <input
                         type="text"
                         id="searchInput"
                         placeholder="What are you looking for?"
+                        autocomplete="off"
                     >
 
-                    <button id="searchButton">
-                        Search →
-                    </button>
-
+                    <button id="searchButton">Search →</button>
                 </div>
+
+                <!-- AUTOCOMPLETE -->
+                <div id="autocompleteContainer" class="autocomplete-container hidden"></div>
+
+                <!-- SPELL CORRECTION -->
+                <div id="correctionContainer" class="correction-container hidden"></div>
 
                 <p class="search-caption">
                     Search through your uploaded text documents
+                    <span class="keyboard-hint">Press / to search</span>
                 </p>
-
             </div>
 
 
+            <!-- FEATURE STRIP -->
             <div class="feature-strip">
 
                 <div class="feature">
@@ -166,6 +124,7 @@
             </div>
 
 
+            <!-- SEARCH RESULTS -->
             <div class="home-results">
 
                 <div class="section-heading">
@@ -173,17 +132,16 @@
                         <p class="eyebrow">DISCOVER</p>
                         <h2>Search Results</h2>
                     </div>
+
                     <span id="resultCount">0 results</span>
                 </div>
 
                 <div id="resultsContainer" class="results-container">
-
                     <div class="empty-state">
                         <div>✧</div>
                         <h3>Your next discovery starts here.</h3>
                         <p>Search for a keyword to explore your documents.</p>
                     </div>
-
                 </div>
 
             </div>
@@ -192,7 +150,6 @@
 
 
         <!-- DOCUMENTS PAGE -->
-
         <section id="documentsPage" class="page">
 
             <div class="page-heading">
@@ -202,29 +159,17 @@
             </div>
 
             <div class="upload-card">
-
                 <div class="upload-symbol">↑</div>
-
                 <h2>Add your documents</h2>
-
-                <p>
-                    Upload your TXT files to make them searchable.
-                </p>
+                <p>Upload your TXT files to make them searchable.</p>
 
                 <label for="fileInput" class="primary-button upload-label">
                     Choose Documents
                 </label>
 
-                <input
-                    type="file"
-                    id="fileInput"
-                    accept=".txt"
-                    multiple
-                    hidden
-                >
+                <input type="file" id="fileInput" accept=".txt" multiple hidden>
 
                 <small>SUPPORTED FORMAT: .TXT</small>
-
             </div>
 
             <div class="section-heading document-heading">
@@ -233,20 +178,17 @@
             </div>
 
             <div id="documentList" class="document-grid">
-
                 <div class="empty-state">
                     <div>▤</div>
                     <h3>Your library is waiting.</h3>
                     <p>Upload a document to get started.</p>
                 </div>
-
             </div>
 
         </section>
 
 
         <!-- HISTORY PAGE -->
-
         <section id="historyPage" class="page">
 
             <div class="page-heading">
@@ -259,19 +201,15 @@
 
                 <div class="section-heading">
                     <h2>Recent Searches</h2>
-                    <button id="clearHistory" class="text-button">
-                        Clear History
-                    </button>
+                    <button id="clearHistory" class="text-button">Clear History</button>
                 </div>
 
                 <div id="historyList">
-
                     <div class="empty-state">
                         <div>◷</div>
                         <h3>No searches yet.</h3>
                         <p>Your recent searches will appear here.</p>
                     </div>
-
                 </div>
 
             </div>
@@ -287,31 +225,42 @@
 
 
     <!-- FULL DOCUMENT VIEWER -->
-
     <div id="documentViewer" class="document-viewer hidden">
 
         <div class="document-viewer-card">
 
             <div class="document-viewer-header">
-
                 <h2 id="viewerTitle">Document Name</h2>
-
-                <button type="button" id="closeViewer">
-                    ✕
-                </button>
-
+                <button type="button" id="closeViewer">✕</button>
             </div>
 
+            <!-- TOP KEYWORDS -->
+            <div class="viewer-keywords">
+                <h3>Important Keywords</h3>
+                <div id="keywordContainer" class="keyword-container">
+                    <p>Loading keywords...</p>
+                </div>
+            </div>
+
+            <!-- DOCUMENT CONTENT -->
             <pre id="viewerContent"></pre>
+
+            <!-- SIMILAR DOCUMENTS -->
+            <div class="similar-section">
+                <h3>Similar Documents</h3>
+                <div id="similarContainer" class="similar-container">
+                    <p>Discovering related documents...</p>
+                </div>
+            </div>
 
         </div>
 
     </div>
 
 
-    <!-- JAVASCRIPT -->
-
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 </html>
+
+

@@ -9,7 +9,8 @@ app = Flask(__name__)
 
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
-UPLOAD_FOLDER = "documents"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+UPLOAD_FOLDER = os.path.join(BASE_DIR, "documents")
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
@@ -95,6 +96,7 @@ def upload_documents():
             "uploaded": [doc["name"] for doc in uploaded],
             "errors": errors,
             "total_documents": len(search_engine.documents),
+            "indexed_documents": [doc["name"] for doc in search_engine.documents],
         }
     )
 
@@ -103,7 +105,6 @@ def upload_documents():
 def search():
 
     data = request.get_json(silent=True) or {}
-
     query = data.get("query", "").strip()
 
     if not query:
@@ -114,8 +115,57 @@ def search():
     return jsonify({"query": query, "total_results": len(results), "results": results})
 
 
+@app.route("/api/suggestions", methods=["GET"])
+def suggestions():
+
+    prefix = request.args.get("q", "").strip()
+
+    return jsonify({"suggestions": search_engine.get_autocomplete(prefix)})
+
+
+@app.route("/api/correction", methods=["GET"])
+def correction():
+
+    query = request.args.get("q", "").strip()
+
+    return jsonify({"suggestion": search_engine.suggest_correction(query)})
+
+
+@app.route("/api/keywords", methods=["GET"])
+def keywords():
+
+    document_name = request.args.get("name", "").strip()
+
+    if not document_name:
+        return jsonify({"error": "Document name is required."}), 400
+
+    return jsonify(
+        {
+            "name": document_name,
+            "keywords": search_engine.get_top_keywords(document_name),
+        }
+    )
+
+
+@app.route("/api/similar", methods=["GET"])
+def similar():
+
+    document_name = request.args.get("name", "").strip()
+
+    if not document_name:
+        return jsonify({"error": "Document name is required."}), 400
+
+    return jsonify(
+        {
+            "name": document_name,
+            "similar": search_engine.get_similar_documents(document_name),
+        }
+    )
+
+
 @app.errorhandler(413)
 def file_too_large(error):
+
     return (
         jsonify(
             {"error": "Upload limit exceeded. Maximum total request size is 10 MB."}
