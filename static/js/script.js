@@ -1,4 +1,3 @@
-
 const loginScreen = document.getElementById("loginScreen");
 const mainApp = document.getElementById("mainApp");
 
@@ -215,6 +214,19 @@ fileInput.addEventListener("change", async function() {
     fileInput.value = "";
 
 });
+
+
+// SAVE DOCUMENT LIST IN BROWSER STORAGE
+
+function saveDocuments() {
+
+    localStorage.setItem(
+        "accioDocuments",
+        JSON.stringify(documents)
+    );
+
+}
+
 
 // DISPLAY DOCUMENTS
 
